@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b1d69930154431488564c0a3cab20fd, type: 3}
+  m_Name: InventoryItemData
+  m_EditorClassIdentifier: 
+  id: 
+  displayName: Cube
+  icon: {fileID: 21300000, guid: 09a08b52b84a94e4bb8ece9f0d2bea4f, type: 3}

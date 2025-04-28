@@ -231,7 +231,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 247160311}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86b984d3ba6501b4bb1e2bc54c34c498, type: 3}
+  m_Script: {fileID: 11500000, guid: 223850cf577885f46a2aa1697dadd7f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   inventorySlotPrefab: {fileID: 0}
@@ -722,10 +722,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 482936233}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cf635996a58e3446885ce546fa45cdc, type: 3}
+  m_Script: {fileID: 11500000, guid: 89cd58849a8c8dc43a53e93095369766, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemData: {fileID: 11400000, guid: ba2ab4b48ecb4bc46bef97de3f533b07, type: 2}
+  itemData: {fileID: 11400000, guid: b00f0ac86390bf7479c1db834b1823e0, type: 2}
 --- !u!54 &482936239
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1030,7 +1030,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1026232758}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42e0a3fc43764f24281c116eaf7fb840, type: 3}
+  m_Script: {fileID: 11500000, guid: 69fa211958bcc6f4d999a37c70ce7418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 5
@@ -1142,7 +1142,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1250774425}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8f7917be4600904c9e581db7c9e1f7c, type: 3}
+  m_Script: {fileID: 11500000, guid: ef2af7eb70246454c81eaef23d268f19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   inventoryCanvas: {fileID: 247160311}
