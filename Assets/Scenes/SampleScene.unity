@@ -725,7 +725,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89cd58849a8c8dc43a53e93095369766, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemData: {fileID: 11400000, guid: b00f0ac86390bf7479c1db834b1823e0, type: 2}
 --- !u!54 &482936239
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1076,7 +1075,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1026232758}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6bc53c46758f384fa83206be0f7d084, type: 3}
+  m_Script: {fileID: 11500000, guid: 370cb56bc24eb874f8e0bfe8bc90b639, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   inventory: []
