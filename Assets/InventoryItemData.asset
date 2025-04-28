@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b1d69930154431488564c0a3cab20fd, type: 3}
   m_Name: InventoryItemData
   m_EditorClassIdentifier: 
-  id: 
+  id: 1
   displayName: Cube
   icon: {fileID: 21300000, guid: 09a08b52b84a94e4bb8ece9f0d2bea4f, type: 3}
