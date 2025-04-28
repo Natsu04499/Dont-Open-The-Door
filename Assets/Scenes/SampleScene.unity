@@ -234,7 +234,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 223850cf577885f46a2aa1697dadd7f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  inventorySlotPrefab: {fileID: 1058634883}
+  inventorySlotPrefab: {fileID: 0}
   inventoryGrid: {fileID: 1930424938}
 --- !u!1 &330585543
 GameObject:
@@ -725,7 +725,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89cd58849a8c8dc43a53e93095369766, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemData: {fileID: 11400000, guid: b00f0ac86390bf7479c1db834b1823e0, type: 2}
 --- !u!54 &482936239
 Rigidbody:
   m_ObjectHideFlags: 0
