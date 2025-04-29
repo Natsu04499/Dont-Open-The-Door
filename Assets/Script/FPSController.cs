@@ -14,6 +14,8 @@ public class FPSController : MonoBehaviour
 
     private InventoryToggle inventoryToggle; 
 
+    private SecretCode secretCode;
+
     // Téléportation
     public Vector3 teleportPosition = new Vector3(0, 10, 0); 
     public float teleportCooldown = 5f; 
@@ -34,6 +36,12 @@ public class FPSController : MonoBehaviour
         {
             Debug.LogError("InventoryToggle non trouvé dans la scène.");
         }
+
+        secretCode = FindObjectOfType<SecretCode>();
+        if (secretCode == null)
+        {
+            Debug.LogError("");
+        }
     }
 
     void Update()
@@ -43,8 +51,14 @@ public class FPSController : MonoBehaviour
             return;
         }
 
+        if (secretCode != null && secretCode.IsCodeUIActive())
+        {
+            return;
+        }
+
         HandleMovement();
         HandleTeleportation();
+
     }
 
     void HandleMovement()
