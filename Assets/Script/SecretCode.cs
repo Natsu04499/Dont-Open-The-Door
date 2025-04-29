@@ -2,18 +2,19 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class SecretCode : MonoBehaviour
+public class SecretCode : MonoBehaviour, Interactable
 {
     public GameObject CodeUI;
     private bool isCodeUIActive = false;
 
     private string secretCode = "JJCABBAJ";
     public TMP_InputField inputCode;
-    public Button submitButton; 
+    public Button submitButton;
+
+    public string InteractMessage => "Appuyez sur E pour entrer le code secret";
 
     void Start()
     {
-        
         if (submitButton != null)
         {
             submitButton.onClick.AddListener(CheckCode);
@@ -22,12 +23,7 @@ public class SecretCode : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.O))
-        {
-            ToggleCode();
-        }
-
-         if (isCodeUIActive && Input.GetKeyDown(KeyCode.Return))
+        if (isCodeUIActive && Input.GetKeyDown(KeyCode.Return))
         {
             CheckCode();
         }
@@ -53,6 +49,11 @@ public class SecretCode : MonoBehaviour
             Debug.Log("Le code est incorrect !");
             inputCode.text = "";
         }
+    }
+
+    public void Interact()
+    {
+        ToggleCode();
     }
 
     public bool IsCodeUIActive()
