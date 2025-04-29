@@ -9,7 +9,6 @@ public class FPSController : MonoBehaviour
     public CharacterController characterController; 
 
     private float verticalRotation = 0f; 
-    private float gravity = -9.81f; 
     private Vector3 velocity;
 
     private InventoryToggle inventoryToggle; 

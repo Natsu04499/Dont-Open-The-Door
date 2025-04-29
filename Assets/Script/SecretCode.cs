@@ -51,6 +51,7 @@ public class SecretCode : MonoBehaviour
         else
         {
             Debug.Log("Le code est incorrect !");
+            inputCode.text = "";
         }
     }
 
