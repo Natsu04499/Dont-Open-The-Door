@@ -12,14 +12,8 @@ public class FPSController : MonoBehaviour
     private Vector3 velocity;
 
     private InventoryToggle inventoryToggle; 
-
     private SecretCode secretCode;
-
-    // Téléportation
-    public Vector3 teleportPosition = new Vector3(0, 10, 0); 
-    public float teleportCooldown = 5f; 
-    private float lastTeleportTime = -Mathf.Infinity; 
-    private bool isTeleportedToHigh = false; 
+    private CanvasToggle canvasToggle; // Référence au script CanvasToggle
 
     void Start()
     {
@@ -39,25 +33,28 @@ public class FPSController : MonoBehaviour
         secretCode = FindObjectOfType<SecretCode>();
         if (secretCode == null)
         {
-            Debug.LogError("");
+            Debug.LogError("SecretCode non trouvé dans la scène.");
+        }
+
+        canvasToggle = FindObjectOfType<CanvasToggle>();
+        if (canvasToggle == null)
+        {
+            Debug.LogError("CanvasToggle non trouvé dans la scène.");
         }
     }
 
     void Update()
     {
-        if (inventoryToggle != null && inventoryToggle.IsInventoryOpen())
-        {
-            return;
-        }
-
-        if (secretCode != null && secretCode.IsCodeUIActive())
+        // Désactiver les mouvements si l'inventaire, le code secret ou le canvas est ouvert
+        if ((inventoryToggle != null && inventoryToggle.IsInventoryOpen()) ||
+            (secretCode != null && secretCode.IsCodeUIActive()) ||
+            (canvasToggle != null && canvasToggle.IsCanvasOpen()))
         {
             return;
         }
 
         HandleMovement();
         HandleTeleportation();
-
     }
 
     void HandleMovement()
@@ -80,35 +77,9 @@ public class FPSController : MonoBehaviour
 
     void HandleTeleportation()
     {
-        if (Input.GetKeyDown(KeyCode.T) && Time.time >= lastTeleportTime + teleportCooldown)
+        if (Input.GetKeyDown(KeyCode.T))
         {
-            
-            characterController.enabled = false;
-
-           
-            Vector3 currentPosition = transform.position;
-
-          
-            float newY = isTeleportedToHigh ? 1.566f : 20f;
-            Vector3 newPosition = new Vector3(currentPosition.x, newY, currentPosition.z);
-
-          
-            transform.position = newPosition;
-
-           
-            characterController.enabled = true;
-
-           
-            lastTeleportTime = Time.time;
-
-           
-            isTeleportedToHigh = !isTeleportedToHigh;
-
-            Debug.Log($"Téléportation effectuée à Y = {newY} !");
-        }
-        else if (Input.GetKeyDown(KeyCode.T))
-        {
-            Debug.Log("Téléportation en cooldown !");
+            Debug.Log("Téléportation désactivée lorsque le canvas est ouvert.");
         }
     }
 }

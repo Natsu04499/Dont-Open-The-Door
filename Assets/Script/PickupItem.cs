@@ -15,7 +15,7 @@ public class PickupItem : MonoBehaviour
             if (inventory != null)
             {
                 inventory.AddItem(itemData); 
-                Debug.Log($"Objet ajouté : {itemData.displayName}"); // Message de débogage
+                Debug.Log($"Objet ajouté : {itemData.displayName}");
                 gameObject.SetActive(false);
                 Destroy(gameObject); 
             }
