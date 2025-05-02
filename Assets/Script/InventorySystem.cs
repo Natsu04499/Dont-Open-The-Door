@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class InventorySystem : MonoBehaviour
 {
-    public List<InventoryItemData> inventory = new List<InventoryItemData>(); 
-    public InventoryUI inventoryUI; 
+    [SerializeField] private List<InventoryItemData> inventory = new List<InventoryItemData>(); 
+    [SerializeField] private InventoryUI inventoryUI; 
 
     public void AddItem(InventoryItemData item)
     {

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PickupItem : MonoBehaviour
 {
-    public InventoryItemData itemData; 
+    [SerializeField] private InventoryItemData itemData; 
 
     private bool isPickedUp = false; 
 

@@ -4,12 +4,12 @@ using TMPro;
 
 public class SecretCode : MonoBehaviour, Interactable
 {
-    public GameObject CodeUI;
+    [SerializeField] private GameObject CodeUI;
     private bool isCodeUIActive = false;
 
-    private string secretCode = "JJCABBAJ";
-    public TMP_InputField inputCode;
-    public Button submitButton;
+    [SerializeField] private string secretCode = "JJCABBAJ";
+    [SerializeField] private TMP_InputField inputCode;
+    [SerializeField] private Button submitButton;
 
     public string InteractMessage => "Appuyez sur E pour entrer le code secret";
 

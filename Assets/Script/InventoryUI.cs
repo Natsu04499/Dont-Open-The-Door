@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class InventoryUI : MonoBehaviour
 {
-    public GameObject inventorySlotPrefab; 
-    public Transform inventoryGrid; 
+    [SerializeField] private GameObject inventorySlotPrefab; 
+    [SerializeField] private Transform inventoryGrid; 
 
     private List<GameObject> slots = new List<GameObject>();
 

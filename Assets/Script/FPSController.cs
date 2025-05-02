@@ -2,11 +2,10 @@ using UnityEngine;
 
 public class FPSController : MonoBehaviour
 {
-    public float moveSpeed = 5f; 
-    public float mouseSensitivity = 2f; 
-    public float jumpForce = 5f; 
-    public Transform cameraTransform;
-    public CharacterController characterController; 
+    [SerializeField] private float moveSpeed = 5f; 
+    [SerializeField] private float mouseSensitivity = 2f; 
+    [SerializeField] private Transform cameraTransform;
+    [SerializeField] private CharacterController characterController; 
 
     private float verticalRotation = 0f; 
     private Vector3 velocity;
@@ -15,12 +14,12 @@ public class FPSController : MonoBehaviour
     private SecretCode secretCode;
     private CanvasToggle canvasToggle;
 
-     // Téléportation
-     public Vector3 teleportPosition = new Vector3(0, 10, 0); 
-     public float teleportCooldown = 5f; 
+     [SerializeField] private Vector3 teleportPosition = new Vector3(0, 10, 0); 
+     [SerializeField] private float teleportCooldown = 5f; 
      private float lastTeleportTime = -Mathf.Infinity; 
-     private bool isTeleportedToHigh = false; 
+     private bool isTeleportedToHigh = false;
 
+    [System.Obsolete]
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;

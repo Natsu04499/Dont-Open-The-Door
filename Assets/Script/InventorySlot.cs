@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class InventorySlot : MonoBehaviour
 {
-    public Image icon; 
+    [SerializeField] private Image icon; 
 
     public void SetItem(InventoryItemData item)
     {

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CanvasToggle : MonoBehaviour
 {
-    public GameObject canvas; // Référence au canvas à afficher/masquer
+    public GameObject canvas;
 
     private bool isCanvasOpen = false;
 
@@ -19,7 +19,7 @@ public class CanvasToggle : MonoBehaviour
         isCanvasOpen = !isCanvasOpen;
         canvas.SetActive(isCanvasOpen);
 
-        // Verrouille ou libère le curseur en fonction de l'état du canvas
+       
         Cursor.lockState = isCanvasOpen ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = isCanvasOpen;
     }

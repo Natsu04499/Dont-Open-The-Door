@@ -5,15 +5,15 @@ using System.Collections.Generic;
 
 public class SlideGame : MonoBehaviour
 {
-    public RectTransform EmptySpace; 
-    public Canvas canvas; 
+    [SerializeField] private RectTransform EmptySpace; 
+    [SerializeField] private Canvas canvas; 
     private GraphicRaycaster raycaster;
     private EventSystem eventSystem;
 
     private float caseSize; 
-    public RectTransform referenceCase;
+    [SerializeField] private RectTransform referenceCase;
 
-    public List<RectTransform> cases; 
+    [SerializeField] private List<RectTransform> cases; 
 
     void Start()
     {
