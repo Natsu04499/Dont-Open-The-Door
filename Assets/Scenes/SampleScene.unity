@@ -1581,7 +1581,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -5, y: -5}
+  m_AnchoredPosition: {x: 16, y: 17}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &667982796
@@ -1717,6 +1717,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EmptySpace: {fileID: 1522000407}
   canvas: {fileID: 798610594}
+  referenceCase: {fileID: 1110611906}
+  cases:
+  - {fileID: 1110611906}
+  - {fileID: 968478118}
+  - {fileID: 834467992}
+  - {fileID: 245199695}
+  - {fileID: 555437423}
+  - {fileID: 1807513132}
+  - {fileID: 1220469791}
+  - {fileID: 120918929}
 --- !u!114 &798610592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2668,7 +2678,7 @@ Transform:
   m_GameObject: {fileID: 1026232758}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.806, y: 1.2, z: 1.946}
+  m_LocalPosition: {x: 0.806, y: 1.146, z: 1.946}
   m_LocalScale: {x: 0.34239, y: 0.34239, z: 0.34239}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2717,6 +2727,8 @@ MonoBehaviour:
   jumpForce: 5
   cameraTransform: {fileID: 330585546}
   characterController: {fileID: 1026232764}
+  teleportPosition: {x: 0, y: 10, z: 0}
+  teleportCooldown: 5
 --- !u!54 &1026232766
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3419,7 +3431,7 @@ RectTransform:
   m_GameObject: {fileID: 1522000406}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.23473129, y: 0.23473129, z: 0.23473129}
+  m_LocalScale: {x: 0.2506849, y: 0.2506849, z: 0.2506849}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 716668723}

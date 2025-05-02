@@ -51,10 +51,10 @@ public class FPSController : MonoBehaviour
 
     void Update()
     {
-        // Toujours vérifier la téléportation, même si les mouvements sont désactivés
+        
         HandleTeleportation();
 
-        // Désactiver les mouvements si l'inventaire, le code secret ou le canvas est ouvert
+       
         if ((inventoryToggle != null && inventoryToggle.IsInventoryOpen()) ||
             (secretCode != null && secretCode.IsCodeUIActive()) ||
             (canvasToggle != null && canvasToggle.IsCanvasOpen()))
@@ -94,7 +94,7 @@ public class FPSController : MonoBehaviour
              Vector3 currentPosition = transform.position;
  
            
-             float newY = isTeleportedToHigh ? 1.566f : 20f;
+             float newY = isTeleportedToHigh ? 1.146f : 20f;
              Vector3 newPosition = new Vector3(currentPosition.x, newY, currentPosition.z);
  
            
