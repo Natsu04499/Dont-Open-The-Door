@@ -11,9 +11,5 @@ public class InventorySlot : MonoBehaviour
         icon.enabled = true;
     }
 
-    public void ClearSlot()
-    {
-        icon.sprite = null;
-        icon.enabled = false;
-    }
+ 
 }
