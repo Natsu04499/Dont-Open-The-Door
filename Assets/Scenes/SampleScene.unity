@@ -2444,6 +2444,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CodeUI: {fileID: 839513211}
+  secretCode: JJCABBAJ
   inputCode: {fileID: 807249526}
   submitButton: {fileID: 0}
 --- !u!1 &968478117
@@ -2724,7 +2725,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 5
   mouseSensitivity: 2
-  jumpForce: 5
   cameraTransform: {fileID: 330585546}
   characterController: {fileID: 1026232764}
   teleportPosition: {x: 0, y: 10, z: 0}
@@ -2783,6 +2783,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CodeUI: {fileID: 839513211}
+  secretCode: JJCABBAJ
   inputCode: {fileID: 807249526}
   submitButton: {fileID: 0}
 --- !u!114 &1026232769
@@ -3416,7 +3417,7 @@ GameObject:
   - component: {fileID: 1522000408}
   - component: {fileID: 1522000410}
   m_Layer: 0
-  m_Name: EmptySPace
+  m_Name: EmptySpace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
