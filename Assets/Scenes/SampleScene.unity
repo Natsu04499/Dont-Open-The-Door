@@ -2587,6 +2587,7 @@ GameObject:
   - component: {fileID: 1026232767}
   - component: {fileID: 1026232768}
   - component: {fileID: 1026232769}
+  - component: {fileID: 1026232770}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2724,10 +2725,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 5
-  mouseSensitivity: 2
+  mouseSensitivity: 0.5
   cameraTransform: {fileID: 330585546}
   characterController: {fileID: 1026232764}
-  teleportPosition: {x: 0, y: 10, z: 0}
   teleportCooldown: 5
 --- !u!54 &1026232766
 Rigidbody:
@@ -2801,6 +2801,36 @@ MonoBehaviour:
   playerCamera: {fileID: 330585545}
   interactionText: {fileID: 1882751794}
   interactionDistance: 2
+--- !u!114 &1026232770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026232758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_NotificationBehavior: 0
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: Keyboard&Mouse
+  m_DefaultActionMap: Player
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 330585545}
 --- !u!1 &1058634883
 GameObject:
   m_ObjectHideFlags: 0
@@ -3950,10 +3980,10 @@ RectTransform:
   - {fileID: 1058634884}
   m_Father: {fileID: 1930424938}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2059585650
 MonoBehaviour:
