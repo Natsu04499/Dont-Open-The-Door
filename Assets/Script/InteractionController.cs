@@ -15,14 +15,31 @@ public class InteractionController : MonoBehaviour
 
     Interactable currentTargetedInteractable;
 
-    public void Update()
+    private PlayerInputActions inputActions;
+
+    private void Awake()
+    {
+        inputActions = new PlayerInputActions();
+        inputActions.Player.Interact.performed += ctx => Interact();
+    }
+
+    private void OnEnable()
+    {
+        inputActions.Enable();
+    }
+
+    private void OnDisable()
+    {
+        inputActions.Disable();
+    }
+
+    private void Update()
     {
         UpdateCurrentInteractable();
         UpdateInteractionText();
-        CheckForInteractionInput();
     }
 
-    void UpdateCurrentInteractable()
+    private void UpdateCurrentInteractable()
     {
         var ray = playerCamera.ViewportPointToRay(new Vector2(0.5f, 0.5f));
 
@@ -31,7 +48,7 @@ public class InteractionController : MonoBehaviour
         currentTargetedInteractable = hit.collider?.GetComponent<Interactable>();
     }
 
-    void UpdateInteractionText()
+    private void UpdateInteractionText()
     {
         if (currentTargetedInteractable == null)
         {
@@ -42,9 +59,9 @@ public class InteractionController : MonoBehaviour
         interactionText.text = currentTargetedInteractable.InteractMessage;
     }
 
-    void CheckForInteractionInput()
+    private void Interact()
     {
-        if (Keyboard.current.eKey.wasPressedThisFrame && currentTargetedInteractable != null)
+        if (currentTargetedInteractable != null)
         {
             currentTargetedInteractable.Interact();
         }

@@ -1,31 +1,39 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class InventoryToggle : MonoBehaviour
 {
-    public GameObject inventoryCanvas; 
+    public GameObject inventoryCanvas;
 
-    private bool isInventoryOpen = false; 
+    private bool isInventoryOpen = false;
 
-    void Update()
+    private PlayerInputActions inputActions;
+
+    private void Awake()
     {
-        
-        if (Input.GetKeyDown(KeyCode.I))
-        {
-            ToggleInventory();
-        }
+        inputActions = new PlayerInputActions();
+        inputActions.Player.ToggleInventory.performed += ctx => ToggleInventory();
     }
 
-    void ToggleInventory()
+    private void OnEnable()
     {
-        isInventoryOpen = !isInventoryOpen; 
+        inputActions.Enable();
+    }
+
+    private void OnDisable()
+    {
+        inputActions.Disable();
+    }
+
+    private void ToggleInventory()
+    {
+        isInventoryOpen = !isInventoryOpen;
         inventoryCanvas.SetActive(isInventoryOpen);
 
-        
         Cursor.lockState = isInventoryOpen ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = isInventoryOpen;
     }
 
-   
     public bool IsInventoryOpen()
     {
         return isInventoryOpen;

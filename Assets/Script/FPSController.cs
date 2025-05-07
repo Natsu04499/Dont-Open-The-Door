@@ -1,26 +1,53 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class FPSController : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 5f; 
-    [SerializeField] private float mouseSensitivity = 2f; 
+    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float mouseSensitivity = 2f;
     [SerializeField] private Transform cameraTransform;
-    [SerializeField] private CharacterController characterController; 
+    [SerializeField] private CharacterController characterController;
 
-    private float verticalRotation = 0f; 
+    private float verticalRotation = 0f;
     private Vector3 velocity;
 
-    private InventoryToggle inventoryToggle; 
+    private InventoryToggle inventoryToggle;
     private SecretCode secretCode;
     private CanvasToggle canvasToggle;
 
-     [SerializeField] private Vector3 teleportPosition = new Vector3(0, 10, 0); 
-     [SerializeField] private float teleportCooldown = 5f; 
-     private float lastTeleportTime = -Mathf.Infinity; 
-     private bool isTeleportedToHigh = false;
+    [SerializeField] private float teleportCooldown = 5f;
+    private float lastTeleportTime = -Mathf.Infinity;
+    private bool isTeleportedToHigh = false;
 
-    [System.Obsolete]
-    void Start()
+    private PlayerInputActions inputActions;
+    private Vector2 moveInput;
+    private Vector2 lookInput;
+
+    private void Awake()
+    {
+        inputActions = new PlayerInputActions();
+
+        // Bind actions
+        inputActions.Player.Move.performed += ctx => moveInput = ctx.ReadValue<Vector2>();
+        inputActions.Player.Move.canceled += ctx => moveInput = Vector2.zero;
+
+        inputActions.Player.Look.performed += ctx => lookInput = ctx.ReadValue<Vector2>();
+        inputActions.Player.Look.canceled += ctx => lookInput = Vector2.zero;
+
+        inputActions.Player.Teleport.performed += ctx => HandleTeleportation();
+    }
+
+    private void OnEnable()
+    {
+        inputActions.Enable();
+    }
+
+    private void OnDisable()
+    {
+        inputActions.Disable();
+    }
+
+    private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
 
@@ -30,30 +57,12 @@ public class FPSController : MonoBehaviour
         }
 
         inventoryToggle = FindObjectOfType<InventoryToggle>();
-        if (inventoryToggle == null)
-        {
-            Debug.LogError("InventoryToggle non trouvé dans la scène.");
-        }
-
         secretCode = FindObjectOfType<SecretCode>();
-        if (secretCode == null)
-        {
-            Debug.LogError("SecretCode non trouvé dans la scène.");
-        }
-
         canvasToggle = FindObjectOfType<CanvasToggle>();
-        if (canvasToggle == null)
-        {
-            Debug.LogError("CanvasToggle non trouvé dans la scène.");
-        }
     }
 
-    void Update()
+    private void Update()
     {
-        
-        HandleTeleportation();
-
-       
         if ((inventoryToggle != null && inventoryToggle.IsInventoryOpen()) ||
             (secretCode != null && secretCode.IsCodeUIActive()) ||
             (canvasToggle != null && canvasToggle.IsCanvasOpen()))
@@ -62,58 +71,52 @@ public class FPSController : MonoBehaviour
         }
 
         HandleMovement();
+        HandleLook();
     }
 
-    void HandleMovement()
+    private void HandleMovement()
     {
-        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
-        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
-
-        transform.Rotate(Vector3.up * mouseX); 
-        verticalRotation -= mouseY;
-        verticalRotation = Mathf.Clamp(verticalRotation, -90f, 90f); 
-        cameraTransform.localRotation = Quaternion.Euler(verticalRotation, 0f, 0f);
-
-        float moveX = Input.GetAxis("Horizontal"); 
-        float moveZ = Input.GetAxis("Vertical"); 
-        Vector3 move = transform.right * moveX + transform.forward * moveZ;
+        Vector3 move = transform.right * moveInput.x + transform.forward * moveInput.y;
         characterController.Move(move * moveSpeed * Time.deltaTime);
 
         characterController.Move(velocity * Time.deltaTime);
     }
 
-     void HandleTeleportation()
-     {
-         if (Input.GetKeyDown(KeyCode.T) && Time.time >= lastTeleportTime + teleportCooldown)
-         {
-             
-             characterController.enabled = false;
- 
-            
-             Vector3 currentPosition = transform.position;
- 
-           
-             float newY = isTeleportedToHigh ? 1.146f : 20f;
-             Vector3 newPosition = new Vector3(currentPosition.x, newY, currentPosition.z);
- 
-           
-             transform.position = newPosition;
- 
-            
-             characterController.enabled = true;
- 
-            
-             lastTeleportTime = Time.time;
- 
-            
-             isTeleportedToHigh = !isTeleportedToHigh;
- 
-             Debug.Log($"Téléportation effectuée à Y = {newY} !");
-         }
-         else if (Input.GetKeyDown(KeyCode.T))
-         if (Input.GetKeyDown(KeyCode.T))
-         {
-             Debug.Log("Téléportation en cooldown !");
-         }
-     }
+    private void HandleLook()
+    {
+        float mouseX = lookInput.x * mouseSensitivity;
+        float mouseY = lookInput.y * mouseSensitivity;
+
+        transform.Rotate(Vector3.up * mouseX);
+        verticalRotation -= mouseY;
+        verticalRotation = Mathf.Clamp(verticalRotation, -90f, 90f);
+        cameraTransform.localRotation = Quaternion.Euler(verticalRotation, 0f, 0f);
+    }
+
+    private void HandleTeleportation()
+    {
+        if (Time.time >= lastTeleportTime + teleportCooldown)
+        {
+            characterController.enabled = false;
+
+            Vector3 currentPosition = transform.position;
+
+            float newY = isTeleportedToHigh ? 1.146f : 20f;
+            Vector3 newPosition = new Vector3(currentPosition.x, newY, currentPosition.z);
+
+            transform.position = newPosition;
+
+            characterController.enabled = true;
+
+            lastTeleportTime = Time.time;
+
+            isTeleportedToHigh = !isTeleportedToHigh;
+
+            Debug.Log($"Téléportation effectuée à Y = {newY} !");
+        }
+        else
+        {
+            Debug.Log("Téléportation en cooldown !");
+        }
+    }
 }
