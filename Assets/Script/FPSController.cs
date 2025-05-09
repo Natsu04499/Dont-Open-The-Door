@@ -47,6 +47,7 @@ public class FPSController : MonoBehaviour
         inputActions.Disable();
     }
 
+    [System.Obsolete]
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;

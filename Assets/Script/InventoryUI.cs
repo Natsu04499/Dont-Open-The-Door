@@ -3,17 +3,17 @@ using UnityEngine;
 
 public class InventoryUI : MonoBehaviour
 {
-    [SerializeField] private List<Transform> inventorySlots; // Liste des slots d'inventaire
+    [SerializeField] private List<Transform> inventorySlots; 
 
     public void UpdateInventoryUI(List<InventoryItemData> inventory)
     {
-        // Réinitialiser les slots
+       
         foreach (var slot in inventorySlots)
         {
             var slotComponent = slot.GetComponent<InventorySlot>();
             if (slotComponent != null)
             {
-                slotComponent.ClearSlot(); // Efface l'icône précédente
+                slotComponent.ClearSlot(); 
             }
             else
             {
@@ -21,15 +21,15 @@ public class InventoryUI : MonoBehaviour
             }
         }
 
-        // Ajouter les objets dans les slots
+        
         for (int i = 0; i < inventory.Count; i++)
         {
-            if (i < inventorySlots.Count) // S'assurer qu'on ne dépasse pas le nombre de slots
+            if (i < inventorySlots.Count) 
             {
                 var slotComponent = inventorySlots[i].GetComponent<InventorySlot>();
                 if (slotComponent != null)
                 {
-                    slotComponent.SetItem(inventory[i]); // Assigner l'objet au slot
+                    slotComponent.SetItem(inventory[i]); 
                     Debug.Log($"Objet ajouté au slot {inventorySlots[i].name} : {inventory[i].displayName}");
                 }
                 else
