@@ -3,26 +3,44 @@ using UnityEngine;
 
 public class InventoryUI : MonoBehaviour
 {
-    [SerializeField] private GameObject inventorySlotPrefab; 
-    [SerializeField] private Transform inventoryGrid; 
-
-    private List<GameObject> slots = new List<GameObject>();
+    [SerializeField] private List<Transform> inventorySlots; // Liste des slots d'inventaire
 
     public void UpdateInventoryUI(List<InventoryItemData> inventory)
     {
-       
-        foreach (var slot in slots)
+        // Réinitialiser les slots
+        foreach (var slot in inventorySlots)
         {
-            Destroy(slot);
+            var slotComponent = slot.GetComponent<InventorySlot>();
+            if (slotComponent != null)
+            {
+                slotComponent.ClearSlot(); // Efface l'icône précédente
+            }
+            else
+            {
+                Debug.LogError($"Le slot {slot.name} n'a pas de composant InventorySlot !");
+            }
         }
-        slots.Clear();
 
-      
-        foreach (var item in inventory)
+        // Ajouter les objets dans les slots
+        for (int i = 0; i < inventory.Count; i++)
         {
-            GameObject slot = Instantiate(inventorySlotPrefab, inventoryGrid);
-            slot.GetComponent<InventorySlot>().SetItem(item);
-            slots.Add(slot);
+            if (i < inventorySlots.Count) // S'assurer qu'on ne dépasse pas le nombre de slots
+            {
+                var slotComponent = inventorySlots[i].GetComponent<InventorySlot>();
+                if (slotComponent != null)
+                {
+                    slotComponent.SetItem(inventory[i]); // Assigner l'objet au slot
+                    Debug.Log($"Objet ajouté au slot {inventorySlots[i].name} : {inventory[i].displayName}");
+                }
+                else
+                {
+                    Debug.LogError($"Le slot {inventorySlots[i].name} n'a pas de composant InventorySlot !");
+                }
+            }
+            else
+            {
+                Debug.LogWarning("Pas assez de slots pour afficher tous les objets !");
+            }
         }
     }
 }

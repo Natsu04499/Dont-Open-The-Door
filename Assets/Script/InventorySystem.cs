@@ -8,8 +8,14 @@ public class InventorySystem : MonoBehaviour
 
     public void AddItem(InventoryItemData item)
     {
-        inventory.Add(item); 
-        inventoryUI.UpdateInventoryUI(inventory); 
-        Debug.Log($"Objet ramassé : {item.displayName}");
+        if (item == null)
+        {
+            Debug.LogError("Item ajouté est null !");
+            return;
+        }
+
+        inventory.Add(item);
+        inventoryUI.UpdateInventoryUI(inventory);
+        Debug.Log($"Objet ramassé : {item.displayName}, Icône : {item.icon}");
     }
 }

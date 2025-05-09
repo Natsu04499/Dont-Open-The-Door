@@ -10,13 +10,13 @@ public class PickupItem : MonoBehaviour
     {
         if (other.CompareTag("Player") && Input.GetKeyDown(KeyCode.E) && !isPickedUp)
         {
-            isPickedUp = true; 
+            isPickedUp = true;
             InventorySystem inventory = other.GetComponent<InventorySystem>();
             if (inventory != null)
             {
                 inventory.AddItem(itemData); 
                 Debug.Log($"Objet ajouté : {itemData.displayName}");
-                gameObject.SetActive(false);
+                gameObject.SetActive(false); 
                 Destroy(gameObject); 
             }
             else
