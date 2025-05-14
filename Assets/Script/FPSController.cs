@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 public class FPSController : MonoBehaviour
 {
+
+    // FPSController.cs
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float mouseSensitivity = 2f;
     [SerializeField] private Transform cameraTransform;
