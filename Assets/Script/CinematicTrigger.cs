@@ -15,22 +15,28 @@ public class CinematicTrigger : MonoBehaviour
         if (!hasPlayed && other.CompareTag("Player"))
         {
             hasPlayed = true;
-            
+
             if (fpsController != null)
                 fpsController.SetMovementEnabled(false);
 
            
-            if (cinematicPlayer != null)
-            {
-                cinematicPlayer.gameObject.SetActive(true);
-                cinematicCanvas.gameObject.SetActive(true);
-                cinematicPlayer.Play();
-            }
-
-
-            float wait = cinematicDuration > 0 ? cinematicDuration : (float)cinematicPlayer.length;
-            StartCoroutine(EndCinematicAfter(wait));
+            StartCoroutine(StartCinematicWithDelay());
         }
+    }
+
+    private System.Collections.IEnumerator StartCinematicWithDelay()
+    {
+        yield return new WaitForSeconds(2f); 
+
+        if (cinematicPlayer != null)
+        {
+            cinematicPlayer.gameObject.SetActive(true);
+            cinematicCanvas.gameObject.SetActive(true);
+            cinematicPlayer.Play();
+        }
+
+        float wait = cinematicDuration > 0 ? cinematicDuration : (float)cinematicPlayer.length;
+        StartCoroutine(EndCinematicAfter(wait));
     }
 
     private System.Collections.IEnumerator EndCinematicAfter(float seconds)
@@ -42,7 +48,7 @@ public class CinematicTrigger : MonoBehaviour
         {
             cinematicPlayer.Stop();
             cinematicPlayer.gameObject.SetActive(false);
-            cinematicCanvas.gameObject.SetActive(true);
+            cinematicCanvas.gameObject.SetActive(false);
         }
 
         
