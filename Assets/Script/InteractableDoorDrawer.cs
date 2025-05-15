@@ -12,6 +12,10 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
     [TextArea]
     [SerializeField] private string lockedThought = "La porte est verrouillée...";
 
+    [Header("Clé requise")]
+    [SerializeField] private bool needsKey = false;
+    [SerializeField] private string requiredKeyId = "1";
+
     public string InteractMessage => isLocked ? "Verrouillée" : (isOpen ? "Fermer" : "Ouvrir");
 
     private void Start()
@@ -24,9 +28,25 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
     {
         if (animator == null) return;
 
+        // Si la porte est verrouillée par une clé
+        if (needsKey)
+        {
+            // Cherche l'inventaire sur le joueur
+            var player = GameObject.FindGameObjectWithTag("Player");
+            if (player != null)
+            {
+                var inventory = player.GetComponent<InventorySystem>();
+                if (inventory != null && !inventory.HasItem(requiredKeyId))
+                {
+                    // Affiche la pensée si la clé manque
+                    ThoughtDisplay.Instance.ShowThought("Il me faut une clé pour ouvrir cette porte.", 3f);
+                    return;
+                }
+            }
+        }
+
         if (isLocked)
         {
-            // Affiche la pensée si la porte est verrouillée
             ThoughtDisplay.Instance.ShowThought(lockedThought, 3f);
             return;
         }

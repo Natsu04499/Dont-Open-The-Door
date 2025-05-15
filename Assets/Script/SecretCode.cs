@@ -11,6 +11,11 @@ public class SecretCode : MonoBehaviour, Interactable
     [SerializeField] private TMP_InputField inputCode;
     [SerializeField] private Button submitButton;
 
+    [SerializeField] private Animator coffreAnimator;
+    [SerializeField] private string openTrigger = "Open";
+
+    [SerializeField] private GameObject clef; 
+
     public string InteractMessage => "Appuyez sur E pour entrer le code secret";
 
     void Start()
@@ -43,6 +48,12 @@ public class SecretCode : MonoBehaviour, Interactable
         if (inputCode.text == secretCode)
         {
             Debug.Log("Le code est correct !");
+            if (coffreAnimator != null)
+            {
+                coffreAnimator.SetTrigger(openTrigger);
+                clef.SetActive(true); 
+            }
+            ToggleCode(); 
         }
         else
         {

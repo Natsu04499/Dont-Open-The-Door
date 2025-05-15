@@ -18,4 +18,14 @@ public class InventorySystem : MonoBehaviour
         inventoryUI.UpdateInventoryUI(inventory);
         Debug.Log($"Objet ramassé : {item.displayName}, Icône : {item.icon}");
     }
+
+    public bool HasItem(string itemId)
+    {
+        foreach (var item in inventory)
+        {
+            if (item != null && item.id == itemId)
+                return true;
+        }
+        return false;
+    }
 }
