@@ -10,6 +10,8 @@ private float TimeLeft;
 
 [SerializeField] private TMP_Text TimerText;
 
+private bool isPaused = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -17,9 +19,16 @@ private float TimeLeft;
         TimerText.gameObject.SetActive(true);
     }
 
+    public void SetPaused(bool paused)
+    {
+        isPaused = paused;
+    }
+
     // Update is called once per frame
     void Update()
     {
+        if (isPaused) return;
+
         if (TimeLeft > 0)
         {
             TimeLeft -= Time.deltaTime;

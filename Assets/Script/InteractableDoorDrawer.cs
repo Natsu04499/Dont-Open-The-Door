@@ -16,6 +16,8 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
     [SerializeField] private bool needsKey = false;
     [SerializeField] private string requiredKeyId = "1";
 
+    [SerializeField] private CinematicTrigger cinematicTrigger;
+
     public string InteractMessage => isLocked ? "Verrouillée" : (isOpen ? "Fermer" : "Ouvrir");
 
     private void Start()
@@ -56,6 +58,10 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
             animator.ResetTrigger(closeTrigger);
             animator.SetTrigger(openTrigger);
             isOpen = true;
+
+            // Lance la cinématique si elle existe
+            if (cinematicTrigger != null)
+                cinematicTrigger.PlayCinematic();
         }
         else
         {
