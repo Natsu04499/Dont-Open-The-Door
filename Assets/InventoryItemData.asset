@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: InventoryItemData
   m_EditorClassIdentifier: 
   id: 1
-  displayName: Cube
-  icon: {fileID: 21300000, guid: 09a08b52b84a94e4bb8ece9f0d2bea4f, type: 3}
+  displayName: Clef
+  icon: {fileID: 21300000, guid: 46162960fad06bb48a7e2cd13d532c21, type: 3}

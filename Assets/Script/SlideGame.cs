@@ -14,6 +14,9 @@ public class SlideGame : MonoBehaviour
     [SerializeField] private RectTransform referenceCase;
 
     [SerializeField] private List<RectTransform> cases;
+    [SerializeField] private GameObject puzzleUI;
+    [SerializeField] private Animator coffreAnimator;
+    [SerializeField] private string openTrigger = "Open";
 
     void Start()
     {
@@ -88,6 +91,19 @@ public class SlideGame : MonoBehaviour
                         if (CheckWinCondition())
                         {
                             Debug.Log("Félicitations ! Vous avez gagné !");
+                            if (puzzleUI != null)
+                                puzzleUI.SetActive(false); // Cache l'UI du puzzle
+
+                            if (coffreAnimator != null)
+                                coffreAnimator.SetTrigger(openTrigger); // Joue l'animation d'ouverture du coffre
+
+                            // Réactive le mouvement et cache la souris
+                            var fpsController = FindObjectOfType<FPSController>();
+                            if (fpsController != null)
+                                fpsController.SetMovementEnabled(true);
+
+                            Cursor.lockState = CursorLockMode.Locked;
+                            Cursor.visible = false;
                         }
                     }
                     else
@@ -148,35 +164,39 @@ public class SlideGame : MonoBehaviour
 
     private bool CheckWinCondition()
     {
+        // On suppose que la grille commence en haut à gauche et se lit de gauche à droite, ligne par ligne
         for (int i = 0; i < cases.Count; i++)
         {
-            // Calculer la position correcte pour chaque case
-            Vector2 correctPosition = new Vector2(
-                (i % 3) * caseSize, // Colonne
-                -(i / 3) * caseSize // Ligne
-            );
+            // Position attendue pour chaque case
+            float expectedX = (i % 3) * caseSize;
+            float expectedY = -(i / 3) * caseSize; // Y négatif car l'UI va du haut vers le bas
 
-            // Vérifier si la case est à la position correcte
-            if (Vector2.Distance(cases[i].anchoredPosition, correctPosition) > 0.01f)
-            {
-                Debug.Log($"Case {cases[i].name} n'est pas à la bonne position. Position actuelle : {cases[i].anchoredPosition}, Position attendue : {correctPosition}");
+            Vector2 expectedPos = new Vector2(expectedX, expectedY);
+
+            // Tolérance pour éviter les erreurs de flottants
+            if (Vector2.Distance(cases[i].anchoredPosition, expectedPos) > 0.01f)
                 return false;
-            }
         }
 
-        // Vérifier si l'EmptySpace est à la dernière position
-        Vector2 emptySpaceCorrectPosition = new Vector2(
-            (cases.Count % 3) * caseSize, // Colonne
-            -(cases.Count / 3) * caseSize // Ligne
-        );
+        // Vérifie que l'EmptySpace est à la dernière position
+        float emptyExpectedX = (cases.Count % 3) * caseSize;
+        float emptyExpectedY = -(cases.Count / 3) * caseSize;
+        Vector2 emptyExpectedPos = new Vector2(emptyExpectedX, emptyExpectedY);
 
-        if (Vector2.Distance(EmptySpace.anchoredPosition, emptySpaceCorrectPosition) > 0.01f)
-        {
-            Debug.Log($"EmptySpace n'est pas à la bonne position. Position actuelle : {EmptySpace.anchoredPosition}, Position attendue : {emptySpaceCorrectPosition}");
+        if (Vector2.Distance(EmptySpace.anchoredPosition, emptyExpectedPos) > 0.01f)
             return false;
-        }
 
-        Debug.Log("Toutes les cases sont dans le bon ordre !");
         return true;
+    }
+
+    private void SortCasesList()
+    {
+        cases.Sort((a, b) =>
+        {
+            // Compare d'abord la position Y (lignes), puis X (colonnes)
+            if (Mathf.Abs(a.anchoredPosition.y - b.anchoredPosition.y) > 0.01f)
+                return b.anchoredPosition.y.CompareTo(a.anchoredPosition.y); // Attention : Y inversé en UI
+            return a.anchoredPosition.x.CompareTo(b.anchoredPosition.x);
+        });
     }
 }
