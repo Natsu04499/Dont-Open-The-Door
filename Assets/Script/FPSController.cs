@@ -29,9 +29,16 @@ public class FPSController : MonoBehaviour
     [SerializeField] private GameObject uiBas;
     [SerializeField] private GameObject uiHaut;
 
+    private bool movementEnabled = true;
+
     public void EnableTeleportation()
     {
         canTeleport = true;
+    }
+
+    public void SetMovementEnabled(bool enabled)
+    {
+        movementEnabled = enabled;
     }
 
     private void Awake()
@@ -78,6 +85,9 @@ public class FPSController : MonoBehaviour
 
     private void Update()
     {
+        if (!movementEnabled)
+            return;
+
         if ((inventoryToggle != null && inventoryToggle.IsInventoryOpen()) ||
             (secretCode != null && secretCode.IsCodeUIActive()) ||
             (canvasToggle != null && canvasToggle.IsCanvasOpen()))
