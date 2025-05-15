@@ -20,10 +20,16 @@ public class FPSController : MonoBehaviour
     [SerializeField] private float teleportCooldown = 5f;
     private float lastTeleportTime = -Mathf.Infinity;
     private bool isTeleportedToHigh = false;
+    private bool canTeleport = false;
 
     private PlayerInputActions inputActions;
     private Vector2 moveInput;
     private Vector2 lookInput;
+
+    public void EnableTeleportation()
+    {
+        canTeleport = true;
+    }
 
     private void Awake()
     {
@@ -36,7 +42,10 @@ public class FPSController : MonoBehaviour
         inputActions.Player.Look.performed += ctx => lookInput = ctx.ReadValue<Vector2>();
         inputActions.Player.Look.canceled += ctx => lookInput = Vector2.zero;
 
-        inputActions.Player.Teleport.performed += ctx => HandleTeleportation();
+        inputActions.Player.Teleport.performed += ctx => {
+            if (canTeleport)
+                HandleTeleportation();
+        };
     }
 
     private void OnEnable()
