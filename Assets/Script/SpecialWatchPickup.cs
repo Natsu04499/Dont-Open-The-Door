@@ -3,7 +3,10 @@ using UnityEngine;
 public class SpecialWatchPickup : MonoBehaviour
 {
     [SerializeField] private GameObject[] uiElementsToActivate;
-    [SerializeField] private FPSController fpsController; 
+    [SerializeField] private FPSController fpsController;
+    [TextArea]
+    [SerializeField] private string pickupThought = "Je peux maintenant me téléporter !";
+    [SerializeField] private float thoughtDuration = 3f;
 
     private bool isPickedUp = false;
 
@@ -11,20 +14,19 @@ public class SpecialWatchPickup : MonoBehaviour
     {
         if (other.CompareTag("Player") && !isPickedUp)
         {
-            
             if (Input.GetKeyDown(KeyCode.E))
             {
                 isPickedUp = true;
 
-             
                 foreach (var ui in uiElementsToActivate)
                     if (ui != null) ui.SetActive(true);
 
-               
                 if (fpsController != null)
                     fpsController.EnableTeleportation();
 
-                
+               
+                ThoughtDisplay.Instance.ShowThought(pickupThought, thoughtDuration);
+
                 Destroy(gameObject);
             }
         }

@@ -26,6 +26,9 @@ public class FPSController : MonoBehaviour
     private Vector2 moveInput;
     private Vector2 lookInput;
 
+    [SerializeField] private GameObject uiBas;
+    [SerializeField] private GameObject uiHaut;
+
     public void EnableTeleportation()
     {
         canTeleport = true;
@@ -113,7 +116,11 @@ public class FPSController : MonoBehaviour
 
             Vector3 currentPosition = transform.position;
 
-            float newY = isTeleportedToHigh ? 1.146f : 20f;
+            float deltaY = 18.964f;
+            float newY = isTeleportedToHigh
+                ? currentPosition.y - deltaY
+                : currentPosition.y + deltaY;
+
             Vector3 newPosition = new Vector3(currentPosition.x, newY, currentPosition.z);
 
             transform.position = newPosition;
@@ -121,8 +128,14 @@ public class FPSController : MonoBehaviour
             characterController.enabled = true;
 
             lastTeleportTime = Time.time;
-
             isTeleportedToHigh = !isTeleportedToHigh;
+
+            // Alterner l'UI
+            if (uiBas != null && uiHaut != null)
+            {
+                uiBas.SetActive(!isTeleportedToHigh);
+                uiHaut.SetActive(isTeleportedToHigh);
+            }
 
             Debug.Log($"Téléportation effectuée à Y = {newY} !");
         }
