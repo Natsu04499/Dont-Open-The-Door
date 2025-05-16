@@ -6,6 +6,7 @@ public class CinematicTrigger : MonoBehaviour
     [SerializeField] private VideoPlayer cinematicPlayer; 
     [SerializeField] private FPSController fpsController; 
     [SerializeField] private TimerController timerController;
+    [SerializeField] private AudioSource ambianceAudio;
 
     [SerializeField] private GameObject cinematicCanvas;
     [SerializeField] private float cinematicDuration = 5f; 
@@ -24,6 +25,9 @@ public class CinematicTrigger : MonoBehaviour
         if (!hasPlayed)
         {
             hasPlayed = true;
+
+            if (ambianceAudio != null)
+                ambianceAudio.Pause();
 
             if (fpsController != null)
                 fpsController.SetMovementEnabled(false);
@@ -54,7 +58,6 @@ public class CinematicTrigger : MonoBehaviour
     {
         yield return new WaitForSeconds(seconds);
 
-       
         if (cinematicPlayer != null)
         {
             cinematicPlayer.Stop();
@@ -62,14 +65,15 @@ public class CinematicTrigger : MonoBehaviour
             cinematicCanvas.gameObject.SetActive(false);
         }
 
-        
+        if (ambianceAudio != null)
+            ambianceAudio.UnPause();
+
         if (fpsController != null)
             fpsController.SetMovementEnabled(true);
 
         if (timerController != null)
             timerController.SetPaused(false);
 
-        
         gameObject.SetActive(false);
     }
 }
