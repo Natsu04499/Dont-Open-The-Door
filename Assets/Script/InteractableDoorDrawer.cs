@@ -17,6 +17,7 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
     [SerializeField] private string requiredKeyId = "1";
 
     [SerializeField] private CinematicTrigger cinematicTrigger;
+    [SerializeField] private GameObject montre; 
 
     public string InteractMessage => isLocked ? "Verrouillée" : (isOpen ? "Fermer" : "Ouvrir");
 
@@ -30,17 +31,14 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
     {
         if (animator == null) return;
 
-        // Si la porte est verrouillée par une clé
         if (needsKey)
         {
-            // Cherche l'inventaire sur le joueur
             var player = GameObject.FindGameObjectWithTag("Player");
             if (player != null)
             {
                 var inventory = player.GetComponent<InventorySystem>();
                 if (inventory != null && !inventory.HasItem(requiredKeyId))
                 {
-                    // Affiche la pensée si la clé manque
                     ThoughtDisplay.Instance.ShowThought("Il me faut une clé pour ouvrir cette porte.", 3f);
                     return;
                 }
@@ -59,15 +57,36 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
             animator.SetTrigger(openTrigger);
             isOpen = true;
 
-            // Lance la cinématique si elle existe
             if (cinematicTrigger != null)
-                cinematicTrigger.PlayCinematic();
+                StartCoroutine(PlayCinematicWithDelay(2f));
+
+            // Affiche la montre quand le tiroir est ouvert
+            if (montre != null)
+                montre.SetActive(true);
         }
         else
         {
+            // Empêche de fermer si la montre est encore là
+            if (montre != null && montre.activeSelf)
+            {
+                ThoughtDisplay.Instance.ShowThought("Je devrais prendre la montre avant de refermer.", 2f);
+                return;
+            }
+
             animator.ResetTrigger(openTrigger);
             animator.SetTrigger(closeTrigger);
             isOpen = false;
+
+            // Cache la montre quand le tiroir est fermé (sécurité, mais normalement inutile)
+            if (montre != null)
+                montre.SetActive(false);
         }
+    }
+
+    private System.Collections.IEnumerator PlayCinematicWithDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        if (cinematicTrigger != null)
+            cinematicTrigger.PlayCinematic();
     }
 }

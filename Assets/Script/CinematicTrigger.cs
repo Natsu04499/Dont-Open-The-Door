@@ -37,7 +37,7 @@ public class CinematicTrigger : MonoBehaviour
 
     private System.Collections.IEnumerator StartCinematicWithDelay()
     {
-        yield return new WaitForSeconds(2f); 
+        yield return new WaitForSeconds(0.5f); 
 
         if (cinematicPlayer != null)
         {
