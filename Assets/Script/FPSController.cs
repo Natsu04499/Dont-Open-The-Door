@@ -31,6 +31,11 @@ public class FPSController : MonoBehaviour
 
     private bool movementEnabled = true;
 
+    [SerializeField] private AudioSource footstepAudioSource;
+    [SerializeField] private AudioClip[] footstepClips;
+    [SerializeField] private float footstepInterval = 0.5f; // Temps entre chaque pas (ajuste selon la vitesse)
+    private float footstepTimer = 0f;
+
     public void EnableTeleportation()
     {
         canTeleport = true;
@@ -97,6 +102,7 @@ public class FPSController : MonoBehaviour
 
         HandleMovement();
         HandleLook();
+        HandleFootsteps();
     }
 
     private void HandleMovement()
@@ -152,6 +158,35 @@ public class FPSController : MonoBehaviour
         else
         {
             Debug.Log("Téléportation en cooldown !");
+        }
+    }
+
+    private void HandleFootsteps()
+    {
+        // On considère que le joueur marche s'il y a du mouvement au sol
+        bool isMoving = moveInput.magnitude > 0.1f && characterController.isGrounded;
+
+        if (isMoving)
+        {
+            footstepTimer -= Time.deltaTime;
+            if (footstepTimer <= 0f)
+            {
+                PlayFootstep();
+                footstepTimer = footstepInterval;
+            }
+        }
+        else
+        {
+            footstepTimer = 0f;
+        }
+    }
+
+    private void PlayFootstep()
+    {
+        if (footstepAudioSource != null && footstepClips != null && footstepClips.Length > 0)
+        {
+            int index = Random.Range(0, footstepClips.Length);
+            footstepAudioSource.PlayOneShot(footstepClips[index]);
         }
     }
 }

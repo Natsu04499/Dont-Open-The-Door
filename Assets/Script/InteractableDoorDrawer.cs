@@ -19,6 +19,11 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
     [SerializeField] private CinematicTrigger cinematicTrigger;
     [SerializeField] private GameObject montre; 
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip openSound;
+    [SerializeField] private AudioClip closeSound;
+    [SerializeField] private AudioClip lockedSound;
+
     public string InteractMessage => isLocked ? "Verrouillée" : (isOpen ? "Fermer" : "Ouvrir");
 
     private void Start()
@@ -40,6 +45,11 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
                 if (inventory != null && !inventory.HasItem(requiredKeyId))
                 {
                     ThoughtDisplay.Instance.ShowThought("Il me faut une clé pour ouvrir cette porte.", 3f);
+
+                    // Joue le son de verrouillage
+                    if (audioSource != null && lockedSound != null)
+                        audioSource.PlayOneShot(lockedSound);
+
                     return;
                 }
             }
@@ -48,6 +58,11 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
         if (isLocked)
         {
             ThoughtDisplay.Instance.ShowThought(lockedThought, 3f);
+
+            // Joue le son de verrouillage
+            if (audioSource != null && lockedSound != null)
+                audioSource.PlayOneShot(lockedSound);
+
             return;
         }
 
@@ -57,16 +72,18 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
             animator.SetTrigger(openTrigger);
             isOpen = true;
 
+            // Joue le son d'ouverture
+            if (audioSource != null && openSound != null)
+                audioSource.PlayOneShot(openSound);
+
             if (cinematicTrigger != null)
                 StartCoroutine(PlayCinematicWithDelay(2f));
 
-            // Affiche la montre quand le tiroir est ouvert
             if (montre != null)
                 montre.SetActive(true);
         }
         else
         {
-            // Empêche de fermer si la montre est encore là
             if (montre != null && montre.activeSelf)
             {
                 ThoughtDisplay.Instance.ShowThought("Je devrais prendre la montre avant de refermer.", 2f);
@@ -77,7 +94,10 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
             animator.SetTrigger(closeTrigger);
             isOpen = false;
 
-            // Cache la montre quand le tiroir est fermé (sécurité, mais normalement inutile)
+            // Joue le son de fermeture
+            if (audioSource != null && closeSound != null)
+                audioSource.PlayOneShot(closeSound);
+
             if (montre != null)
                 montre.SetActive(false);
         }
