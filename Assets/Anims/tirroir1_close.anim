@@ -20,7 +20,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: 1.0329037, y: 44.85984, z: -46.298424}
+        value: {x: 1.0329037, y: 44.75, z: -46.298424}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -99,7 +99,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 44.85984
+        value: 44.75
         inSlope: 0
         outSlope: 0
         tangentMode: 136
