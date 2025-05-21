@@ -18,6 +18,8 @@ public class SlideGame : MonoBehaviour
     [SerializeField] private Animator coffreAnimator;
     [SerializeField] private string openTrigger = "Open";
 
+    private List<RectTransform> currentOrder = new List<RectTransform>();
+
     void Start()
     {
         // Initialisation du raycaster et de l'EventSystem
@@ -48,6 +50,8 @@ public class SlideGame : MonoBehaviour
 
         // Mélanger les cases
         ShuffleCases();
+
+        currentOrder = new List<RectTransform>(cases);
     }
 
     void Update()
@@ -87,24 +91,17 @@ public class SlideGame : MonoBehaviour
 
                         Debug.Log($"Échange effectué avec : {result.gameObject.name}");
 
-                        // Vérifier si les cases sont dans le bon ordre
-                        if (CheckWinCondition())
-                        {
-                            Debug.Log("Félicitations ! Vous avez gagné !");
-                            if (puzzleUI != null)
-                                puzzleUI.SetActive(false); // Cache l'UI du puzzle
+                        // Après avoir échangé les positions visuelles :
+                        int clickedIndex = currentOrder.IndexOf(clickedObject);
+                        int emptyIndex = currentOrder.IndexOf(EmptySpace);
+                        currentOrder[emptyIndex] = clickedObject;
+                        currentOrder[clickedIndex] = EmptySpace;
 
-                            if (coffreAnimator != null)
-                                coffreAnimator.SetTrigger(openTrigger); // Joue l'animation d'ouverture du coffre
+                            // Trie la liste cases selon la grille
+                        SortCasesList();
 
-                            // Réactive le mouvement et cache la souris
-                            var fpsController = FindObjectOfType<FPSController>();
-                            if (fpsController != null)
-                                fpsController.SetMovementEnabled(true);
+                        // Ne vérifie plus la victoire ici, tout passe par VerifierPuzzle()
 
-                            Cursor.lockState = CursorLockMode.Locked;
-                            Cursor.visible = false;
-                        }
                     }
                     else
                     {
@@ -162,33 +159,6 @@ public class SlideGame : MonoBehaviour
         Debug.Log($"EmptySpace position après mélange : {EmptySpace.anchoredPosition}");
     }
 
-    private bool CheckWinCondition()
-    {
-        // On suppose que la grille commence en haut à gauche et se lit de gauche à droite, ligne par ligne
-        for (int i = 0; i < cases.Count; i++)
-        {
-            // Position attendue pour chaque case
-            float expectedX = (i % 3) * caseSize;
-            float expectedY = -(i / 3) * caseSize; // Y négatif car l'UI va du haut vers le bas
-
-            Vector2 expectedPos = new Vector2(expectedX, expectedY);
-
-            // Tolérance pour éviter les erreurs de flottants
-            if (Vector2.Distance(cases[i].anchoredPosition, expectedPos) > 0.01f)
-                return false;
-        }
-
-        // Vérifie que l'EmptySpace est à la dernière position
-        float emptyExpectedX = (cases.Count % 3) * caseSize;
-        float emptyExpectedY = -(cases.Count / 3) * caseSize;
-        Vector2 emptyExpectedPos = new Vector2(emptyExpectedX, emptyExpectedY);
-
-        if (Vector2.Distance(EmptySpace.anchoredPosition, emptyExpectedPos) > 0.01f)
-            return false;
-
-        return true;
-    }
-
     private void SortCasesList()
     {
         cases.Sort((a, b) =>
@@ -198,5 +168,50 @@ public class SlideGame : MonoBehaviour
                 return b.anchoredPosition.y.CompareTo(a.anchoredPosition.y); // Attention : Y inversé en UI
             return a.anchoredPosition.x.CompareTo(b.anchoredPosition.x);
         });
+    }
+
+    public void VerifierPuzzle()
+    {
+        string[] ordreAttendu = new string[]
+        {
+            "case1", "case2", "case3",
+            "case4", "case5", "case6",
+            "case7", "case8", "EmptySpace"
+        };
+
+        List<RectTransform> toutesLesCases = new List<RectTransform>(cases);
+        toutesLesCases.Add(EmptySpace);
+        toutesLesCases.Sort((a, b) =>
+        {
+            if (Mathf.Abs(a.anchoredPosition.y - b.anchoredPosition.y) > 0.01f)
+                return b.anchoredPosition.y.CompareTo(a.anchoredPosition.y);
+            return a.anchoredPosition.x.CompareTo(b.anchoredPosition.x);
+        });
+
+        for (int i = 0; i < ordreAttendu.Length; i++)
+        {
+            if (toutesLesCases[i].name != ordreAttendu[i])
+            {
+                Debug.Log("Le puzzle n'est pas encore résolu !");
+                return;
+            }
+        }
+
+        Debug.Log("Bravo, puzzle résolu !");
+        // Ouvre le coffre
+        if (coffreAnimator != null)
+            coffreAnimator.SetTrigger(openTrigger);
+
+        // Cache l'UI du puzzle
+        if (puzzleUI != null)
+            puzzleUI.SetActive(false);
+
+        // Réactive le mouvement et cache la souris
+        var fpsController = FindObjectOfType<FPSController>();
+        if (fpsController != null)
+            fpsController.SetMovementEnabled(true);
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 }
