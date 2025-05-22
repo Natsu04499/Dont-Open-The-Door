@@ -100,7 +100,7 @@ public class SlideGame : MonoBehaviour
                             // Trie la liste cases selon la grille
                         SortCasesList();
 
-                        // Ne vérifie plus la victoire ici, tout passe par VerifierPuzzle()
+                        VerifierPuzzle();
 
                     }
                     else
