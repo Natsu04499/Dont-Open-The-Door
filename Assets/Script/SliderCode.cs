@@ -6,81 +6,69 @@ using UnityEngine.EventSystems;
 
 public class SliderCode : MonoBehaviour
 {
-
-    private bool CadreCode = false;
-    private bool LetterCode = false;
-    private GraphicRaycaster raycaster;
-     private EventSystem eventSystem;
-     [SerializeField] private Canvas canvas;
+    [SerializeField] private GameObject codeUI;
+    [SerializeField] private Image[] letterDisplays; 
+    [SerializeField] private Button[] upButtons;
+    [SerializeField] private Button[] downButtons;
+    [SerializeField] private Sprite[] letterSprites; 
+    [SerializeField] private string correctCode = "CJBBAAJ"; 
     [SerializeField] private Animator coffreAnimator;
-    [SerializeField] private List<RectTransform> caseL;
     [SerializeField] private string openTrigger = "Open";
-    public string InteractMessage => "Appuyez sur E pour entrer le code secret";
 
+     [SerializeField] private GameObject clef; 
+
+    private int[] currentIndexes = new int[7];
+    private char[] alphabet = "ABCDEFGHIJ".ToCharArray();
 
     void Start()
     {
-        // Initialisation du raycaster et de l'EventSystem
-        raycaster = canvas.GetComponent<GraphicRaycaster>();
-        if (raycaster == null)
+        for (int i = 0; i < 7; i++) 
         {
-            Debug.LogError("GraphicRaycaster non trouvé sur le Canvas !");
-            return;
-        }
-
-        eventSystem = EventSystem.current;
-        if (eventSystem == null)
-        {
-            Debug.LogError("EventSystem non trouvé dans la scène !");
-            return;
+            int capturedIndex = i;
+            upButtons[capturedIndex].onClick.AddListener(() => ChangeLetter(capturedIndex, 1));
+            downButtons[capturedIndex].onClick.AddListener(() => ChangeLetter(capturedIndex, -1));
+            currentIndexes[capturedIndex] = 0;
+            UpdateLetterDisplay(capturedIndex);
         }
     }
 
-    void Update()
+    private void ChangeLetter(int pos, int direction)
     {
-        if (Input.GetMouseButtonDown(0))
-        {
-            Debug.Log("Clic Détecté");
-            PointerEventData pointerEventData = new PointerEventData(eventSystem)
-            {
-                position = Input.mousePosition
-            };
-             List<RaycastResult> results = new List<RaycastResult>();
-
-            raycaster.Raycast(pointerEventData, results);
-
-            if (results.Count == 0)
-            {
-                Debug.Log("Aucun élément UI cliqué.");
-                return;
-            }
-        }
+        Debug.Log($"ChangeLetter appelé pour pos={pos}, direction={direction}");
+        int count = letterSprites.Length;
+        currentIndexes[pos] = (currentIndexes[pos] + direction + count) % count;
+        UpdateLetterDisplay(pos);
     }
 
-    public void CheckCode()
+    private void UpdateLetterDisplay(int pos)
     {
-        string[] ordrecode = new string[]
-        {
-            "letter1", "letter2", "letter3", "letter4", "letter5", "letter6", "letter7", "letter8"
-        };
+        if (letterDisplays[pos] != null && letterSprites.Length > 0)
+            letterDisplays[pos].sprite = letterSprites[currentIndexes[pos]];
+    }
 
-        List<RectTransform> caseletter = new List<RectTransform>(caseL);
-        caseletter.Sort((a, b) =>
-        {
-            if (Mathf.Abs(a.anchoredPosition.y - b.anchoredPosition.y) > 0.01f)
-                return b.anchoredPosition.y.CompareTo(a.anchoredPosition.y);
-            return a.anchoredPosition.x.CompareTo(b.anchoredPosition.x);
-        });
+    public void ValidateCode()
+    {
+        string entered = "";
+        for (int i = 0; i < 7; i++)
+            entered += alphabet[currentIndexes[i]];
 
-        for (int i = 0; i < ordrecode.Length; i++)
+        Debug.Log($"Code entré : {entered} | Code attendu : {correctCode}");
+
+        if (entered == correctCode)
         {
-            if (caseletter[i].name != ordrecode[i])
-            {
-                Debug.Log("Le code n'est pas le bon");
-                return;
-            }
+            Debug.Log("Code correct !");
+            if (coffreAnimator != null)
+                coffreAnimator.SetTrigger(openTrigger);
+                clef.SetActive(true); 
+            if (codeUI != null)
+                codeUI.SetActive(false);
+
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
-
-        Debug.Log("Bravo le code est le bon !");
+        else
+        {
+            Debug.Log("Code incorrect !");
+        }
     }
 }

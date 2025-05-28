@@ -17,6 +17,8 @@ public class FPSController : MonoBehaviour
     private SecretCode secretCode;
     private CanvasToggle canvasToggle;
 
+    private InteractableCode CodeUI;
+
     [SerializeField] private float teleportCooldown = 5f;
     private float lastTeleportTime = -Mathf.Infinity;
     private bool isTeleportedToHigh = false;
@@ -35,6 +37,8 @@ public class FPSController : MonoBehaviour
     [SerializeField] private AudioClip[] footstepClips;
     [SerializeField] private float footstepInterval = 0.5f; // Temps entre chaque pas (ajuste selon la vitesse)
     private float footstepTimer = 0f;
+
+    public object CadreCode { get; private set; }
 
     public void EnableTeleportation()
     {
@@ -86,6 +90,7 @@ public class FPSController : MonoBehaviour
         inventoryToggle = FindObjectOfType<InventoryToggle>();
         secretCode = FindObjectOfType<SecretCode>();
         canvasToggle = FindObjectOfType<CanvasToggle>();
+        CodeUI = FindObjectOfType<InteractableCode>();
     }
 
     private void Update()
@@ -95,7 +100,8 @@ public class FPSController : MonoBehaviour
 
         if ((inventoryToggle != null && inventoryToggle.IsInventoryOpen()) ||
             (secretCode != null && secretCode.IsCodeUIActive()) ||
-            (canvasToggle != null && canvasToggle.IsCanvasOpen()))
+            (canvasToggle != null && canvasToggle.IsCanvasOpen()) ||
+            (CodeUI != null && CodeUI.IsCodeUIOpen()))
         {
             return;
         }
