@@ -29,4 +29,11 @@ public class InteractableCode : MonoBehaviour, Interactable
         return isCodeUIOpen;
     }
 
+    public void ForceCloseUI()
+    {
+        isCodeUIOpen = false;
+        CodeUI.SetActive(false);
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
 }

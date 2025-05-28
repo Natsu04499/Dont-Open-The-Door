@@ -16,6 +16,7 @@ public class SliderCode : MonoBehaviour
     [SerializeField] private string openTrigger = "Open";
 
      [SerializeField] private GameObject clef; 
+    [SerializeField] private InteractableCode interactableCode;
 
     private int[] currentIndexes = new int[7];
     private char[] alphabet = "ABCDEFGHIJ".ToCharArray();
@@ -59,12 +60,15 @@ public class SliderCode : MonoBehaviour
             Debug.Log("Code correct !");
             if (coffreAnimator != null)
                 coffreAnimator.SetTrigger(openTrigger);
-                clef.SetActive(true); 
-            if (codeUI != null)
+            clef.SetActive(true);
+            if (interactableCode != null)
+                interactableCode.ForceCloseUI();
+            else if (codeUI != null)
                 codeUI.SetActive(false);
-
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+                
+            var fpsController = FindObjectOfType<FPSController>();
+            if (fpsController != null)
+            fpsController.SetMovementEnabled(true);
         }
         else
         {
