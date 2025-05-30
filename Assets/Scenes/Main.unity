@@ -2055,7 +2055,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -171.99994, y: -16.41095}
+  m_AnchoredPosition: {x: -172, y: -16.410889}
   m_SizeDelta: {x: 88.894, y: 78.738}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &120713636
@@ -3778,6 +3778,7 @@ MonoBehaviour:
   coffreAnimator: {fileID: 1977910252}
   openTrigger: Open
   clef: {fileID: 1804450406}
+  interactableCode: {fileID: 0}
 --- !u!1 &225973055
 GameObject:
   m_ObjectHideFlags: 0
@@ -20937,7 +20938,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -39.999878, y: -16.41095}
+  m_AnchoredPosition: {x: -40, y: -16.410889}
   m_SizeDelta: {x: 88.897, y: 125.562}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1120007945
