@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -27,5 +28,15 @@ public class InventorySystem : MonoBehaviour
                 return true;
         }
         return false;
+    }
+
+    internal List<InventoryItemData> GetInventory()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void RemoveItem(InventoryItemData item)
+    {
+        throw new NotImplementedException();
     }
 }
