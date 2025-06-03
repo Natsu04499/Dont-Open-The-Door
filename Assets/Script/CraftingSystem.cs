@@ -5,7 +5,7 @@ public class CraftingSystem : MonoBehaviour
 {
     [SerializeField] private InventorySystem inventorySystem;
     [SerializeField] private InventoryUI inventoryUI;
-    [SerializeField] private InventorySlot[] ingredientSlots; // 3 slots de craft
+    [SerializeField] public InventorySlot[] ingredientSlots; // 3 slots de craft
     [SerializeField] private InventorySlot resultSlot;        // slot résultat
     [SerializeField] private InventoryItemData craftedItem;   // l'objet à obtenir
     [SerializeField] private List<InventoryItemData> requiredItems; // les 3 objets nécessaires

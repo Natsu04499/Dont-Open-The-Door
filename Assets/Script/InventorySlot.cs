@@ -24,23 +24,13 @@ public class InventorySlot : MonoBehaviour
     public void SetItem(InventoryItemData item)
     {
         currentItem = item;
-
         if (icon == null)
         {
-            Debug.LogError($"Icon non assigné dans le slot {gameObject.name}");
+            Debug.LogError($"[InventorySlot] Icon non assigné dans le slot {gameObject.name}");
             return;
         }
-
-        if (item == null)
-        {
-            Debug.LogError("Item est null !");
-            return;
-        }
-
-
         icon.sprite = item.icon;
         icon.enabled = true;
-        Debug.Log($"Icône définie pour l'objet : {item.displayName}");
     }
 
     public InventoryItemData GetItem()
