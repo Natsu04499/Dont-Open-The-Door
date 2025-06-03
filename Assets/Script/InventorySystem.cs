@@ -30,13 +30,17 @@ public class InventorySystem : MonoBehaviour
         return false;
     }
 
-    internal List<InventoryItemData> GetInventory()
+    public List<InventoryItemData> GetInventory()
     {
-        throw new NotImplementedException();
+        return inventory;
     }
 
-    internal void RemoveItem(InventoryItemData item)
+    public void RemoveItem(InventoryItemData item)
     {
-        throw new NotImplementedException();
+        if (item != null && inventory.Contains(item))
+        {
+            inventory.Remove(item);
+            inventoryUI.UpdateInventoryUI(inventory);
+        }
     }
 }
