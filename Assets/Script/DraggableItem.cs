@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     public InventoryItemData itemData;
-    public InventorySlot slot; // Reference to the slot this item is in
+    public InventorySlot slot; 
     private CanvasGroup canvasGroup;
     private Transform originalParent;
     private Vector2 originalPosition;
