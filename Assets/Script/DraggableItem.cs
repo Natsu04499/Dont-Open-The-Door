@@ -102,13 +102,11 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
                 if (inventorySystem != null)
                     inventorySystem.RemoveItem(itemData);
 
-                // Place l'item dans le slot de craft
+                // Place l'item dans le slot de craft (affiche l'icône)
                 slot.SetItem(itemData);
 
-                // Déplace visuellement l'icône si tu utilises des DraggableItem enfants
-                transform.SetParent(slot.transform, false);
-                transform.localPosition = Vector3.zero;
-                this.slot = slot;
+                // Vide le slot d’inventaire (cache l’icône)
+                this.slot.ClearSlot();
 
                 crafting.OnIngredientChanged();
                 break;
