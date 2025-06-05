@@ -4,16 +4,17 @@ using UnityEngine;
 public class InventoryUI : MonoBehaviour
 {
     [SerializeField] private List<Transform> inventorySlots; 
+    [SerializeField] private GameObject draggableItemPrefab; 
 
     public void UpdateInventoryUI(List<InventoryItemData> inventory)
     {
-       
+
         foreach (var slot in inventorySlots)
         {
             var slotComponent = slot.GetComponent<InventorySlot>();
             if (slotComponent != null)
             {
-                slotComponent.ClearSlot(); 
+                slotComponent.ClearSlot();
             }
             else
             {
@@ -21,15 +22,15 @@ public class InventoryUI : MonoBehaviour
             }
         }
 
-        
+
         for (int i = 0; i < inventory.Count; i++)
         {
-            if (i < inventorySlots.Count) 
+            if (i < inventorySlots.Count)
             {
                 var slotComponent = inventorySlots[i].GetComponent<InventorySlot>();
                 if (slotComponent != null)
                 {
-                    slotComponent.SetItem(inventory[i]); 
+                    slotComponent.SetItem(inventory[i]);
                     Debug.Log($"Objet ajouté au slot {inventorySlots[i].name} : {inventory[i].displayName}");
                 }
                 else

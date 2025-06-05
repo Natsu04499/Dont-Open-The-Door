@@ -2158,6 +2158,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 50e7aeea9c6a8b44ea2e788af4ea52bf, type: 2}
   - {fileID: 11400000, guid: a2687504ac734f64f9292325291ea2d1, type: 2}
   - {fileID: 11400000, guid: 844743611e567e14b948da7cd0526d22, type: 2}
+  craftingUIPanel: {fileID: 65622893}
 --- !u!65 &879003287
 BoxCollider:
   m_ObjectHideFlags: 0

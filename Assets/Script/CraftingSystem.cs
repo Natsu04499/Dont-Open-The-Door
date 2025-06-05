@@ -5,14 +5,15 @@ public class CraftingSystem : MonoBehaviour
 {
     [SerializeField] private InventorySystem inventorySystem;
     [SerializeField] private InventoryUI inventoryUI;
-    [SerializeField] public InventorySlot[] ingredientSlots; // 3 slots de craft
-    [SerializeField] private InventorySlot resultSlot;        // slot résultat
-    [SerializeField] private InventoryItemData craftedItem;   // l'objet à obtenir
-    [SerializeField] private List<InventoryItemData> requiredItems; // les 3 objets nécessaires
+    [SerializeField] public InventorySlot[] ingredientSlots; 
+    [SerializeField] private InventorySlot resultSlot;        
+    [SerializeField] private InventoryItemData craftedItem;   
+    [SerializeField] private List<InventoryItemData> requiredItems; 
+    [SerializeField] private GameObject craftingUIPanel;
 
     public void OnIngredientChanged()
     {
-        // Vérifie si les 3 bons objets sont présents
+        
         List<InventoryItemData> current = new List<InventoryItemData>();
         foreach (var slot in ingredientSlots)
         {
@@ -32,7 +33,7 @@ public class CraftingSystem : MonoBehaviour
 
     private bool MatchRecipe(List<InventoryItemData> current)
     {
-        // Vérifie que chaque requiredItems est présent dans current (ordre indifférent)
+        
         List<InventoryItemData> temp = new List<InventoryItemData>(current);
         foreach (var req in requiredItems)
         {
@@ -55,7 +56,6 @@ public class CraftingSystem : MonoBehaviour
     {
         if (!resultSlot.HasItem()) return;
 
-        // Retire les ingrédients de l'inventaire
         foreach (var slot in ingredientSlots)
         {
             var item = slot.GetItem();
@@ -66,9 +66,27 @@ public class CraftingSystem : MonoBehaviour
             }
         }
 
-        // Ajoute l'objet crafté à l'inventaire
         inventorySystem.AddItem(craftedItem);
         resultSlot.ClearSlot();
         inventoryUI.UpdateInventoryUI(inventorySystem.GetInventory());
+
+        
+        CloseCraftingUI();
+    }
+
+    public void CloseCraftingUI()
+    {
+        if (inventoryUI != null)
+            inventoryUI.gameObject.SetActive(false);
+
+        if (craftingUIPanel != null)
+            craftingUIPanel.SetActive(false);
+
+        var fpsController = FindObjectOfType<FPSController>();
+        if (fpsController != null)
+            fpsController.SetMovementEnabled(true);
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 }

@@ -97,11 +97,6 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         {
             if (!slot.HasItem())
             {
-                // Retire l'item de l'inventaire
-                var inventorySystem = FindObjectOfType<InventorySystem>();
-                if (inventorySystem != null)
-                    inventorySystem.RemoveItem(itemData);
-
                 // Place l'item dans le slot de craft (affiche l'icône)
                 slot.SetItem(itemData);
 
