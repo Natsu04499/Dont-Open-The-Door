@@ -1,0 +1,53 @@
+Guide 5.0
+A lire entièrement. Courage
+
+armure2 est la texture de l'armure du même nom à importer. Le piédestal de l'armure est en seamless de bois.
+
+bois_plus_clair est un seamless du même bois mais en version plus claire, si tu peux essayer de le mettre sur le lit et m'envoyer un screen stp ca serait cool. On a noté avec Robin que le lit était vachement sombre.
+
+bouclier tu as peut-être déjà eu la texture par Robin mais dans le doute je te l'envoie. C'est un unwrap donc tiling 1; 1
+
+escargot_v2 est à réimporter (je ne sais absolument pas ce que je faisais avec les UVs)
+
+IMG_4861 est un guide pour te montrer quel texture des vase va sur quel vase en fonction du symbole
+
+oiseau est à importer.
+
+pot_de_fleur est à réimporter, c'est le rond sur le meuble du couloir.
+
+recette_poudre est à importer et probablement à rescale. Ca va dans le coffre de la salle interdite. Si ça fonctionne pas avec la texture mets un plane.
+
+uv_bleuet est à mettre sur les fleurs, les pistils et les tiges de chaque bleuet (véranda et vase) en tiling 1; 1. (J'avoue que je ne sais pas pourquoi je n'ai pas attaché tous les trucs) Donc bon courage pour celui-là.
+
+uv_coffre_couloir va sur la partie basse du coffre de l'énigme des tableaux en tiling 1; 1
+
+uv_coffre_couloir_haut va sur la partie haute du même coffre avec le même tiling.
+
+uv_escargot va sur les 3 escargots que tu as réimporté précédemment.
+
+uv_fleur_de_lys va sur la fleur du même nom dans la véranda.
+Il faut aussi mettre le seamless terre sur la motte au pied de la fleur. 
+
+uv_herbe_de_la_pampa va sur la modé du même nom dans le vase ET dans la véranda.
+
+uv_jardiniere s'applique sur les 2 jardinières en 1; 1.
+
+uv_murs_portes_chambre va sur le mur de la porte de la chambre, j'ai modifié le tiling du mur (ca reste un unwrap donc 1; 1 pour toi). Tu peux désormais mettre le tiling de la chambre en 3; 3 pour la partie haute du mur
+
+uv_oiseau à mettre sur l'oiseau en 1; 1.
+
+Pour les herbes en général :
+- celles dans le vase avec l'herbe de la pampa : il faut mettre une flat color beige un peu foncé (envoie des screens au besoin)
+- celles dans le vase avec les bleuet : flat color vert foncé
+- celles dans la véranda : comme pour celles avec les bleuets
+
+uv_pivoine se met sur les meshs du même nom, dans le vase ainsi que dans la véranda.
+
+uv_plante va sur les plantes de la véranda en tiling 1; 1. Attention, les plantes sont en 2 parties.
+
+uv_recette à tester.
+
+uv_rose va sur la rose dans le vase du couloir
+
+uv_tableau_decor va sur un nouveau tableau. Il n'est pas obligé d'être mis mais si tu trouves qu'un mur est vide, tu peux reprendre la modé des tableaux et mettre cette texture dessus en tiling 1; 1.
+

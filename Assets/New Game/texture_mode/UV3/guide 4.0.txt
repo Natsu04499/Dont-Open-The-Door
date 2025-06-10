@@ -1,0 +1,27 @@
+Guide 4.0
+A lire entièrement.
+
+Pour l'épée, l'embout est en métal, le manche est en cuir, l'arche est en métal, la lame est en métal aussi mais possiblement plus vers le gris clair pour l'arche et la lame (au besoin, je peux en renvoyer un plus clair) 
+
+le liège est un seamless pour les bouchon, tiling au choix
+
+velours_buste c'est pour le buste, tiling à définir (rectangulaire donc le 2e plus élevé)
+
+uv_vase_chambre va pour le vase dans la chambre avec tiling 1; 1. (chambre UNIQUEMENT).
+
+uv_jacinthe va sur la jacinthe de la chambre mais aussi toutes celles de la véranda, tiling 1; 1.
+
+pour le cuir, la texture est en seamless mais rectangulaire donc le tiling va être plus élevé d'un côté (2e normalement).
+
+uv_gros_livre va sur les 2 blocs de livre de la bibliothèque
+
+Pour le fauteuil il faut suivre attention :
+- velours_canapé en tiling 1; 1,5 sur la partie dure du canape 
+- uv_canapé en tiling 1; 1 sur les 2 coussins
+- seamless du bois sur les pieds, les uvs sont pas fous icidonc si c'est moche tu peux mettre un marron foncé en flat color
+
+pour le banc de lit :
+- il faut d'abord réimporter la modé (problème d'ID)
+- uv_coussin_banc va sur le coussin en tiling 1; 1
+- uv_banc_de_lit va sur le banc de lit en tiling 1; 1
+

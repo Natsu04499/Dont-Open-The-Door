@@ -1,0 +1,24 @@
+
+Autre guide
+
+uv_bas_coffre va sur la partie basse du coffre de la salle interdite en tiling 1; 1
+
+uv_haut_coffre va sur la partie haute du même coffre avec un tiling de 1; 1
+
+uv_tapis va sur le tapis de la chambre en tiling 1; 1
+
+corde va sur toutes les cordes des rideaux donc salle de bain et salle interdite, tiling à voir mais de toute façon je crois qu'on ne voit pas le motif. Pour la salle de bain, peut-être modifié la couleur pour partir sur du bleu plus que du marron.
+
+Pour la tringle des rideaux, il faut mettre la texture de bois en seamless que tu as déjà, de la même couleur que le toit ou la poutre sur laquelle est la tringle.
+
+uv_rideau va sur le rideau de la salle de bain en tiling 1; 1
+
+uv_rideau_salle_interdite va sur le rideau de la salle interdite, tiling 1; 1
+
+bougies va sur toute les bougies de la maison, tiling 1; 1 est suffisant
+
+céramique va aux endroits de votre chois, c'est une texture seamless, pour le tiling voit ce qui est meiux, je n'ai pas pu la tester sur vos objets vu que je ne les ai pas.
+
+terre est en seamless pour tes pots au besoin, a NE PAS mettre dans la jardinière c'est de l'unwrap là-bas.
+
+uv_torche va sur toutes les torches en tiling 1; 1

@@ -1,0 +1,26 @@
+Guide application textures
+
+
+Premier fichier : les uvs de la véranda
+
+Uv_cadre_toit va sur le toit (pas sur les vitres) (Tiling 1; 1)
+uv_mur_vitraux va sur les murs comportant des vitraux en ID = 1 (Tiling 1; 1)
+uv_sol au sol… (Tiling 1; 1)
+uv_murs_simples va sur les 2 murs restants qui ont juste une arche sans rien au milieu. (Tiling 1; 1)
+
+
+Pour le fichier uv_portes :
+
+Tout est en tiling 1; 1
+Les noms parlent d'eux-même mais attention à ne pas confondre la double porte simple et celle du hall d'entrée.
+Utilise le level design pour bien te guider.
+Les portes basiques se mettent sur les portes de la chambre et de la salle de bain.
+
+
+L'uv_mur_porte_véranda se met en tiling 1; 1, sur le mur intérieur à la véranda.
+
+Il faudra aussi mettre les "uv_murs_portes_couloir" déjà envoyés sur la partie exterieur du mur de la porte de la véranda mais aussi sur celui du hall, de la salle d'arme et de la double porte basique.
+
+
+Normalement tout est ok, s'il y a un problème dis moi.
+J'enchaîne sur les textures des derniers vitraux.
