@@ -12,6 +12,8 @@ public class CinematicTrigger : MonoBehaviour
     [SerializeField] private float cinematicDuration = 5f; 
     private bool hasPlayed = false;
 
+    public float CinematicDuration => cinematicDuration;
+
     private void OnTriggerEnter(Collider other)
     {
         if (!hasPlayed && other.CompareTag("Player"))
