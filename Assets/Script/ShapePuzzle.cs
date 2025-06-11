@@ -75,9 +75,14 @@ public class ShapePuzzle : MonoBehaviour
         if (clef != null)
             clef.SetActive(true);
         if (interactableShapePuzzle != null)
+        {
+            interactableShapePuzzle.OnPuzzleSolved(); // Lance la cinématique et la pensée
             interactableShapePuzzle.ForceCloseUI();
+        }
         else if (puzzleUI != null)
+        {
             puzzleUI.SetActive(false);
+        }
 
         var fpsController = FindObjectOfType<FPSController>();
         if (fpsController != null)
