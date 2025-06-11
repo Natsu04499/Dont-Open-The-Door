@@ -38,6 +38,9 @@ public class FPSController : MonoBehaviour
     [SerializeField] private float footstepInterval = 0.5f; // Temps entre chaque pas (ajuste selon la vitesse)
     private float footstepTimer = 0f;
 
+    private float gravity = -9.81f;
+    private float verticalVelocity = 0f;
+
     public object CadreCode { get; private set; }
 
     public void EnableTeleportation()
@@ -114,9 +117,20 @@ public class FPSController : MonoBehaviour
     private void HandleMovement()
     {
         Vector3 move = transform.right * moveInput.x + transform.forward * moveInput.y;
-        characterController.Move(move * moveSpeed * Time.deltaTime);
 
-        characterController.Move(velocity * Time.deltaTime);
+        // Applique la gravité
+        if (characterController.isGrounded)
+        {
+            verticalVelocity = -2f; // Petite valeur négative pour bien coller au sol
+        }
+        else
+        {
+            verticalVelocity += gravity * Time.deltaTime;
+        }
+
+        Vector3 velocity = new Vector3(0, verticalVelocity, 0);
+
+        characterController.Move((move * moveSpeed + velocity) * Time.deltaTime);
     }
 
     private void HandleLook()
