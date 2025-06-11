@@ -24,6 +24,8 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
     [SerializeField] private AudioClip closeSound;
     [SerializeField] private AudioClip lockedSound;
 
+    [SerializeField] private bool needsRecipe = false;
+
     public string InteractMessage => isLocked ? "Verrouillée" : (isOpen ? "Fermer" : "Ouvrir");
 
     private void Start()
@@ -55,6 +57,14 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
             }
         }
 
+        if (needsRecipe && !RecipePickup.HasRecipe)
+        {
+            ThoughtDisplay.Instance.ShowThought("Je dois d'abord trouver la recette avant d'ouvrir cette porte.", 3f);
+            if (audioSource != null && lockedSound != null)
+                audioSource.PlayOneShot(lockedSound);
+            return;
+        }
+
         if (isLocked)
         {
             ThoughtDisplay.Instance.ShowThought(lockedThought, 3f);
@@ -76,6 +86,7 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
             if (audioSource != null && openSound != null)
                 audioSource.PlayOneShot(openSound);
 
+            // Lancer la cinématique SEULEMENT si la porte s'ouvre
             if (cinematicTrigger != null)
                 StartCoroutine(PlayCinematicWithDelay(2f));
 
