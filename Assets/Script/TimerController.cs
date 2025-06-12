@@ -138,4 +138,16 @@ private void BlockPlayerAndUI()
     Cursor.lockState = CursorLockMode.None;
     Cursor.visible = true;
 }
+
+public void TriggerGameOver()
+{
+    if (!hasTriggeredEnd)
+    {
+        hasTriggeredEnd = true;
+        if (TimerText != null)
+            TimerText.text = "00:00";
+        BlockPlayerAndUI();
+        StartCoroutine(PlayScreamerAndGameOver());
+    }
+}
 }
