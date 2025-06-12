@@ -12,6 +12,9 @@ public class CinematicTrigger : MonoBehaviour
     [SerializeField] private float cinematicDuration = 5f; 
     private bool hasPlayed = false;
 
+    [SerializeField] [TextArea] private string thoughtAfterCinematic;
+    [SerializeField] private float thoughtDuration = 4f;
+
     public float CinematicDuration => cinematicDuration;
 
     private void OnTriggerEnter(Collider other)
@@ -75,6 +78,9 @@ public class CinematicTrigger : MonoBehaviour
 
         if (timerController != null)
             timerController.SetPaused(false);
+
+        if (!string.IsNullOrEmpty(thoughtAfterCinematic))
+            ThoughtDisplay.Instance.ShowThought(thoughtAfterCinematic, thoughtDuration);
 
         gameObject.SetActive(false);
     }

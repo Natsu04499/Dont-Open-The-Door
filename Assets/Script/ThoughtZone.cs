@@ -7,6 +7,9 @@ public class ThoughtZone : MonoBehaviour
     public float displayDuration = 4f;
     public float appearanceDelay = 0f;
 
+    [SerializeField] private AudioClip voiceClip;
+    [SerializeField] private AudioSource audioSource;
+
     private bool hasDisplayed = false;
 
     private void OnTriggerEnter(Collider other)
@@ -21,6 +24,11 @@ public class ThoughtZone : MonoBehaviour
     private System.Collections.IEnumerator ShowThoughtWithDelay()
     {
         yield return new WaitForSeconds(appearanceDelay);
+
+        // Joue la voix si présente
+        if (voiceClip != null && audioSource != null)
+            audioSource.PlayOneShot(voiceClip);
+
         ThoughtDisplay.Instance.ShowThought(thoughtText, displayDuration);
     }
 }

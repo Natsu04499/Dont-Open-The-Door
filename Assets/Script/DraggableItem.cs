@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
-    public InventorySlot slot; // assigné automatiquement par InventoryUI lors de l'affichage
+    public InventorySlot slot; 
 
     private CanvasGroup canvasGroup;
     private Transform originalParent;
