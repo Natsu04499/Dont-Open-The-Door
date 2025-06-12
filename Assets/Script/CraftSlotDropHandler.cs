@@ -10,16 +10,16 @@ public class CraftSlotDropHandler : MonoBehaviour, IDropHandler
         var dragged = eventData.pointerDrag?.GetComponent<DraggableItem>();
         if (dragged != null && slot != null)
         {
-            Debug.Log($"[CraftSlotDropHandler] Drop de {dragged.itemData?.displayName ?? "null"} dans {slot.name}");
+            Debug.Log($"[CraftSlotDropHandler] Drop de {dragged.GetCurrentItemData()?.displayName ?? "null"} dans {slot.name}");
 
             var inventorySystem = FindObjectOfType<InventorySystem>();
             if (inventorySystem != null)
             {
                 Debug.Log("[CraftSlotDropHandler] Retrait de l'item de l'inventaire.");
-                inventorySystem.RemoveItem(dragged.itemData);
+                inventorySystem.RemoveItem(dragged.GetCurrentItemData());
             }
 
-            slot.SetItem(dragged.itemData);
+            slot.SetItem(dragged.GetCurrentItemData());
 
             dragged.transform.SetParent(slot.transform, false);
             dragged.transform.localPosition = Vector3.zero;

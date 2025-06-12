@@ -4,11 +4,16 @@ using UnityEngine.UI;
 
 public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
-    public InventoryItemData itemData;
-    public InventorySlot slot; 
+    public InventorySlot slot; // assigné automatiquement par InventoryUI lors de l'affichage
+
     private CanvasGroup canvasGroup;
     private Transform originalParent;
     private Vector2 originalPosition;
+
+    public InventoryItemData GetCurrentItemData()
+    {
+        return slot != null ? slot.GetItem() : null;
+    }
 
     private void Awake()
     {
@@ -19,7 +24,7 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        Debug.Log($"[DraggableItem] OnBeginDrag : {itemData?.displayName ?? "null"} depuis {slot?.name ?? "null"}");
+        Debug.Log($"[DraggableItem] OnBeginDrag : {GetCurrentItemData()?.displayName ?? "null"} depuis {slot?.name ?? "null"}");
         originalParent = transform.parent;
         originalPosition = transform.position;
         canvasGroup.blocksRaycasts = false;
@@ -32,7 +37,7 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        Debug.Log($"[DraggableItem] OnEndDrag : {itemData?.displayName ?? "null"} sur {transform.parent?.name ?? "null"}");
+        Debug.Log($"[DraggableItem] OnEndDrag : {GetCurrentItemData()?.displayName ?? "null"} sur {transform.parent?.name ?? "null"}");
         canvasGroup.blocksRaycasts = true;
         if (transform.parent == originalParent)
         {
@@ -51,16 +56,16 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         var dragged = eventData.pointerDrag?.GetComponent<DraggableItem>();
         if (dragged != null && slot != null)
         {
-            Debug.Log($"[DraggableItem] Drop de {dragged.itemData?.displayName ?? "null"} dans {slot.name}");
+            Debug.Log($"[DraggableItem] Drop de {dragged.GetCurrentItemData()?.displayName ?? "null"} dans {slot.name}");
 
             var inventorySystem = FindObjectOfType<InventorySystem>();
             if (inventorySystem != null)
             {
                 Debug.Log("[DraggableItem] Retrait de l'item de l'inventaire.");
-                inventorySystem.RemoveItem(dragged.itemData);
+                inventorySystem.RemoveItem(dragged.GetCurrentItemData());
             }
 
-            slot.SetItem(dragged.itemData);
+            slot.SetItem(dragged.GetCurrentItemData());
 
             dragged.transform.SetParent(slot.transform, false);
             dragged.transform.localPosition = Vector3.zero;
@@ -83,12 +88,16 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     {
         if (eventData.clickCount == 2)
         {
-            Debug.Log($"[DraggableItem] Double-clic sur {itemData?.displayName ?? "null"}");
-            SendToFirstEmptyCraftSlot();
+            var itemData = GetCurrentItemData();
+            if (itemData != null)
+            {
+                Debug.Log($"[DraggableItem] Double-clic sur {itemData.displayName}");
+                SendToFirstEmptyCraftSlot(itemData);
+            }
         }
     }
 
-    private void SendToFirstEmptyCraftSlot()
+    private void SendToFirstEmptyCraftSlot(InventoryItemData itemData)
     {
         var crafting = FindObjectOfType<CraftingSystem>();
         if (crafting == null) return;
@@ -97,12 +106,8 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         {
             if (!slot.HasItem())
             {
-                // Place l'item dans le slot de craft (affiche l'icône)
                 slot.SetItem(itemData);
-
-                // Vide le slot d’inventaire (cache l’icône)
                 this.slot.ClearSlot();
-
                 crafting.OnIngredientChanged();
                 break;
             }
