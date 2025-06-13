@@ -23,6 +23,7 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
     [SerializeField] private AudioClip openSound;
     [SerializeField] private AudioClip closeSound;
     [SerializeField] private AudioClip lockedSound;
+    [SerializeField] private AudioClip lockedVoiceClip;
 
     [SerializeField] private bool needsRecipe = false;
 
@@ -72,6 +73,10 @@ public class InteractableDoorDrawer : MonoBehaviour, Interactable
             // Joue le son de verrouillage
             if (audioSource != null && lockedSound != null)
                 audioSource.PlayOneShot(lockedSound);
+
+            // Joue la voix si présente
+            if (audioSource != null && lockedVoiceClip != null)
+                audioSource.PlayOneShot(lockedVoiceClip);
 
             return;
         }

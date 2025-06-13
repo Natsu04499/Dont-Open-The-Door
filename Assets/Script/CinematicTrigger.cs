@@ -14,6 +14,8 @@ public class CinematicTrigger : MonoBehaviour
 
     [SerializeField] [TextArea] private string thoughtAfterCinematic;
     [SerializeField] private float thoughtDuration = 4f;
+    [SerializeField] private AudioClip thoughtVoiceClip;
+    [SerializeField] private AudioSource thoughtAudioSource;
 
     public float CinematicDuration => cinematicDuration;
 
@@ -79,8 +81,14 @@ public class CinematicTrigger : MonoBehaviour
         if (timerController != null)
             timerController.SetPaused(false);
 
+        // Joue la voix si présente
         if (!string.IsNullOrEmpty(thoughtAfterCinematic))
+        {
+            if (thoughtVoiceClip != null && thoughtAudioSource != null)
+                thoughtAudioSource.PlayOneShot(thoughtVoiceClip);
+
             ThoughtDisplay.Instance.ShowThought(thoughtAfterCinematic, thoughtDuration);
+        }
 
         gameObject.SetActive(false);
     }

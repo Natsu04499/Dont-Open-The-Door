@@ -7,6 +7,8 @@ public class SpecialWatchPickup : MonoBehaviour
     [TextArea]
     [SerializeField] private string pickupThought = "Je peux maintenant me téléporter !";
     [SerializeField] private float thoughtDuration = 3f;
+    [SerializeField] private AudioClip voiceClip;
+    [SerializeField] private AudioSource audioSource;
 
     private bool isPickedUp = false;
 
@@ -24,7 +26,10 @@ public class SpecialWatchPickup : MonoBehaviour
                 if (fpsController != null)
                     fpsController.EnableTeleportation();
 
-               
+                // Joue la voix si présente
+                if (voiceClip != null && audioSource != null)
+                    audioSource.PlayOneShot(voiceClip);
+
                 ThoughtDisplay.Instance.ShowThought(pickupThought, thoughtDuration);
 
                 Destroy(gameObject);

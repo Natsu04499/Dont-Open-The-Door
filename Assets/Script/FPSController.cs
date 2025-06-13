@@ -30,6 +30,7 @@ public class FPSController : MonoBehaviour
 
     [SerializeField] private GameObject uiBas;
     [SerializeField] private GameObject uiHaut;
+    [SerializeField] private GameObject blackAndWhiteFilter;
 
     private bool movementEnabled = true;
 
@@ -172,6 +173,10 @@ public class FPSController : MonoBehaviour
                 uiBas.SetActive(!isTeleportedToHigh);
                 uiHaut.SetActive(isTeleportedToHigh);
             }
+
+            // Alterner le filtre noir et blanc
+            if (blackAndWhiteFilter != null)
+                blackAndWhiteFilter.SetActive(isTeleportedToHigh);
 
             Debug.Log($"Téléportation effectuée à Y = {newY} !");
         }
